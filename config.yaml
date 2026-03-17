@@ -1,0 +1,51 @@
+# =============================================================================
+# Feedly Cyber Attack Agent → Microsoft Teams Notifier
+# Configuration File
+#
+# Fill in your values below.
+# Credentials can also be supplied via environment variables or a .env file —
+# those take priority over values set here.
+# =============================================================================
+
+feedly:
+  # Your Feedly Enterprise API key
+  # Env var override: FEEDLY_API_KEY
+  api_key: "YOUR_FEEDLY_API_KEY_HERE"
+
+  # Cyber Attack Agent query payload.
+  # Adjust filters and period to match your monitoring scope.
+  # See https://developers.feedly.com for full filter options.
+  api_config:
+    layers:
+      - filters:
+          - field: "victimIndustry"
+            value: "nlp/f/topic/4077"   # Replace with your industry topic ID
+    period:
+      type: "Last30Days"
+      label: "Last 30 Days"
+
+teams:
+  # Microsoft Teams Incoming Webhook URL for the target channel.
+  # How to create one:
+  #   1. Open the Teams channel > "..." menu > Connectors
+  #      (or use Workflows: "Post to a channel when a webhook request is received")
+  #   2. Add / configure "Incoming Webhook" and copy the generated URL
+  # Env var override: TEAMS_WEBHOOK_URL
+  webhook_url: "YOUR_TEAMS_WEBHOOK_URL_HERE"
+
+database:
+  # Path to the SQLite database used for deduplication and change tracking.
+  # A relative path is resolved from the script's directory.
+  path: "cyber_attacks.db"
+
+# Fields compared between runs to detect updates.
+# Removing a field means changes to it will no longer trigger a notification.
+tracked_fields:
+  - shortOverview
+  - threatActors
+  - malwareFamilies
+  - victim
+  - attackDate
+  - what
+  - soWhat
+  - status
